@@ -21,7 +21,7 @@ window.PORTFOLIO = {
       destaque: true
     },
     {
-      repo: 'rag-juridico-local',
+      repo: 'rag-local',
       nome: 'RAG Local',
       tag: 'python · rag',
       resumo: 'Converse com seus documentos offline: respostas com fontes, LLM local e defesa contra prompt injection.',
