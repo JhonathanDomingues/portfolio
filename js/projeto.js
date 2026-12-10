@@ -68,7 +68,7 @@
   const isBadge = src => /shields\.io|badge|badgen\.net|github\.com\/.+\/workflows\//i.test(src);
 
   // ---------- README ----------
-  function prepararReadme(html, repo, branch) {
+  function prepararReadme(html, repo, branch, capaPreferida) {
     const raw = path => `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${cleanPath(path)}`;
     const blob = path => `https://github.com/${owner}/${repo}/blob/${branch}/${cleanPath(path)}`;
 
@@ -143,13 +143,21 @@
       wrapper.remove();
     }
 
-    // capa = primeira imagem que não é badge, retirada do corpo
+    // capa = a imagem definida em projects.js (campo "capa"); sem ela, a primeira imagem do README.
+    // A imagem escolhida sai do corpo do README para não aparecer duas vezes.
     let capa = null;
-    const primeira = [...root.querySelectorAll('img')].find(i => !isBadge(i.getAttribute('src') || ''));
-    if (primeira) {
-      capa = { src: primeira.getAttribute('src'), alt: primeira.getAttribute('alt') || '' };
-      let alvo = primeira.closest('a') || primeira;
-      alvo.remove();
+    const imagens = [...root.querySelectorAll('img')].filter(i => !isBadge(i.getAttribute('src') || ''));
+    const alvoCapa = capaPreferida
+      ? raw(capaPreferida)
+      : null;
+    const escolhida = alvoCapa
+      ? imagens.find(i => i.getAttribute('src') === alvoCapa)
+      : imagens[0];
+    if (alvoCapa && !escolhida) capa = { src: alvoCapa, alt: '' };
+    if (escolhida) {
+      capa = { src: escolhida.getAttribute('src'), alt: escolhida.getAttribute('alt') || '' };
+      // dentro de tabela a imagem fica (tirar deixaria uma célula vazia)
+      if (!escolhida.closest('table')) (escolhida.closest('a') || escolhida).remove();
     }
     // remove parágrafos que ficaram vazios
     root.querySelectorAll('p').forEach(p => { if (!p.textContent.trim() && !p.querySelector('img,picture,video')) p.remove(); });
@@ -316,7 +324,7 @@
   carregar(projeto.repo)
     .then(({ info, langs, readme }) => {
       const branch = info.default_branch || defaultBranch;
-      const r = readme ? prepararReadme(readme, projeto.repo, branch) : null;
+      const r = readme ? prepararReadme(readme, projeto.repo, branch, projeto.capa) : null;
       renderHero(info, langs, r && r.titulo);
       if (r) renderCorpo(r, r.capa); else renderSemReadme();
       if (location.hash) {
