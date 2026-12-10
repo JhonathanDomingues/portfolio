@@ -3,7 +3,7 @@
 Site estático (HTML, CSS e JS puros, sem build).
 
 - `index.html`: home em layout bento.
-- `projeto.html?repo=<nome>`: página de cada projeto. Busca na hora, pela API do GitHub, a descrição, as linguagens, as datas, a licença, os tópicos e o README completo, com imagens e diagramas Mermaid.
+- `projeto.html?repo=<nome>`: página de cada projeto. Busca na hora, pela API do GitHub, a descrição, as linguagens, a licença, os tópicos e o README completo, com imagens e diagramas Mermaid.
 
 ## Rodar localmente
 

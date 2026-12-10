@@ -170,10 +170,6 @@
   }
 
   // ---------- render ----------
-  function dataBR(iso) {
-    return new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
-  }
-
   function renderHero(info, langs, titulo) {
     const total = Object.values(langs).reduce((a, b) => a + b, 0);
     const linguagens = Object.entries(langs).map(([nome, bytes]) => ({
@@ -206,8 +202,6 @@
 
     const linhas = [
       ['linguagem', info.language || '—'],
-      ['atualizado', dataBR(info.pushed_at)],
-      ['criado', dataBR(info.created_at)],
       ['estrelas', String(info.stargazers_count)],
       info.license && info.license.spdx_id && info.license.spdx_id !== 'NOASSERTION' ? ['licença', info.license.spdx_id] : null
     ].filter(Boolean);
