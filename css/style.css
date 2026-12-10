@@ -319,3 +319,5 @@ a.about:hover .tile-link { text-decoration: underline; text-underline-offset: 3p
   .c-summary, .stat-wide, .c-exp, .c-skills, .c-edu, .c-cta { grid-column: auto; }
   .skills > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
+.stat-case { justify-content: space-between; }
+.stat-case p { margin: 12px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); max-width: 46em; }
