@@ -321,3 +321,18 @@ a.about:hover .tile-link { text-decoration: underline; text-underline-offset: 3p
 }
 .stat-case { justify-content: space-between; }
 .stat-case p { margin: 12px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); max-width: 46em; }
+
+/* card azul: alterna os projetos em destaque com fade suave */
+.feature { position: relative; }
+.feature-stack { display: grid; flex-grow: 1; }
+.feature-slide {
+  grid-area: 1 / 1;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity .8s ease, transform .8s ease;
+  pointer-events: none;
+}
+.feature-slide.is-active { opacity: 1; transform: none; }
+.feature-dots { position: absolute; top: 24px; right: 24px; display: flex; gap: 6px; }
+.feature-dots i { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,.4); transition: width .4s ease, background .4s ease; }
+.feature-dots i.is-active { width: 18px; background: #fff; }

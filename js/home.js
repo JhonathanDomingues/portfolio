@@ -49,6 +49,36 @@
   }
 
   document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // card azul: alterna os projetos em destaque a cada 5 s, com fade
+  const destaque = document.getElementById('destaque');
+  if (destaque) {
+    const slides = [...destaque.querySelectorAll('.feature-slide')];
+    const dots = [...destaque.querySelectorAll('.feature-dots i')];
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let atual = 0, pausado = false;
+
+    const mostrar = i => {
+      atual = i;
+      slides.forEach((s, j) => {
+        s.classList.toggle('is-active', j === i);
+        s.setAttribute('aria-hidden', j === i ? 'false' : 'true');
+      });
+      dots.forEach((d, j) => d.classList.toggle('is-active', j === i));
+      const repo = slides[i].dataset.repo;
+      destaque.href = `projeto.html?repo=${encodeURIComponent(repo)}`;
+      destaque.setAttribute('aria-label', `Projeto em destaque: ${repo}`);
+    };
+
+    ['mouseenter', 'focusin'].forEach(ev => destaque.addEventListener(ev, () => { pausado = true; }));
+    ['mouseleave', 'focusout'].forEach(ev => destaque.addEventListener(ev, () => { pausado = false; }));
+
+    if (slides.length > 1 && !calmo) {
+      setInterval(() => {
+        if (!pausado && !document.hidden) mostrar((atual + 1) % slides.length);
+      }, 5000);
+    }
+  }
   const header = document.querySelector('.site-header');
   const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true });
