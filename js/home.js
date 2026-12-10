@@ -41,7 +41,7 @@
     card.append(
       el('div', { class: 'project-body' },
         el('span', { class: 'project-tag' }, el('span', {}, p.tag), el('span', { class: 'arrow', 'aria-hidden': 'true' }, '↗')),
-        el('h3', {}, p.repo),
+        el('h3', {}, p.nome || p.repo),
         el('p', {}, p.resumo)
       )
     );

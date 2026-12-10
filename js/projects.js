@@ -3,6 +3,7 @@
 // descrição, linguagens, README e imagens.
 //
 // repo     → nome exato do repositório em github.com/JhonathanDomingues
+// nome     → nome exibido no card (opcional; padrão: repo)
 // tag      → linha curta exibida no card
 // resumo   → uma frase para o card da home
 // capa     → caminho de uma imagem DENTRO do repositório (opcional)
@@ -20,10 +21,11 @@ window.PORTFOLIO = {
       destaque: true
     },
     {
-      repo: 'leitor-de-contratos',
-      tag: 'python · ia',
-      resumo: 'Extrai partes, valores, prazos e multas de contratos e devolve tudo em JSON.',
-      capa: 'docs/extracao.png',
+      repo: 'rag-juridico-local',
+      nome: 'RAG Local',
+      tag: 'python · rag',
+      resumo: 'Converse com seus documentos offline: respostas com fontes, LLM local e defesa contra prompt injection.',
+      capa: 'docs/interface.png',
       destaque: true
     },
     {
@@ -47,10 +49,10 @@ window.PORTFOLIO = {
       capa: 'docs/terminal-empresa.svg'
     },
     {
-      repo: 'rag-juridico-local',
-      tag: 'python · rag',
-      resumo: 'Perguntas respondidas a partir de documentos jurídicos, rodando localmente.',
-      capa: 'docs/swagger.png'
+      repo: 'leitor-de-contratos',
+      tag: 'python · ia',
+      resumo: 'Extrai partes, valores, prazos e multas de contratos e devolve tudo em JSON.',
+      capa: 'docs/extracao.png'
     },
     {
       repo: 'exemplo-RPA-Selenium-API-DB',
